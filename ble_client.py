@@ -8,7 +8,7 @@ import protocol as P
 
 class RobotBLE:
 
-    def _init_(self, on_state=None):
+    def __init__(self, on_state=None):
         self.client = None
         self.on_state = on_state or (lambda s: None)
         self.cmds = deque()
