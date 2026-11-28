@@ -28,11 +28,14 @@ jobs:
         run: |
           pip install buildozer "cython<3.1"
 
-      - name: Incorporar receta BLE
+      - name: Descargar clases Java de Bleak
         run: |
-          git clone --depth 1 https://github.com/hbldh/bleak.git /tmp/bleak
-          mkdir -p recipes
-          cp -r /tmp/bleak/bleak/backends/p4android/recipes/. recipes/
+          git clone --depth 1 --branch v0.22.3 https://github.com/hbldh/bleak.git /tmp/bleak
+          mkdir -p java
+          cp -r /tmp/bleak/bleak/backends/p4android/java/. java/
+          find java -name "*.java"
+          test -f java/com/github/hbldh/bleak/PythonScanCallback.java
+          test -f java/com/github/hbldh/bleak/PythonBluetoothGattCallback.java
 
       - name: Compilar APK
         run: |
